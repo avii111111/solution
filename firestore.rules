@@ -1,0 +1,10 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Basic rules - for production, harden these per ABAC logic.
+    match /{document=**} {
+      allow read, write: if true; // Keeping open for the demo prototype, but restrict in real production.
+    }
+  }
+}
